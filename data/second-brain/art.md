@@ -16,6 +16,8 @@
 - https://coloso.global/en/products/illustrator-andrewrussell-us
 - https://underpaintacademy.com/product/energetic-composition-with-yuhki-demers/
 - https://underpaintacademy.com/product/mastering-light-form-with-pluvium/
+- https://www.thedrawingcodex.com/line-and-color-academy
+- Kim Jung Ji: https://www.kazoneonline.com/l/products?sortKey=name&sortDirection=asc&page=1
 ### Misc resources
 - [Artwod feedback](https://artwod.com/feedback-tool)
 - [Practice drawing this](https://practicedrawingthis.com/)
