@@ -1,16 +1,13 @@
-import { NextApiRequest, NextApiResponse } from 'next'
 import { parseStringPromise } from 'xml2js'
 
-import { CurrentlyReadingBook } from '../../types'
+import { CurrentlyReadingBook } from '../types'
 
-const currentlyReadingApi = async (
-  req: NextApiRequest,
-  res: NextApiResponse
-) => {
-  const { GOODREADS_KEY, GOODREADS_USER_ID } = process.env
+const currentlyReadingApi = async (env: Env) => {
+  const { GOODREADS_KEY, GOODREADS_USER_ID } = env
 
   const readingShelf = await fetch(
-    `https://www.goodreads.com/review/list/${GOODREADS_USER_ID}.xml?key=${GOODREADS_KEY}&v=2&shelf=currently-reading&sort=date_read`
+    `https://www.goodreads.com/review/list/${GOODREADS_USER_ID}.xml?key=${GOODREADS_KEY}&v=2&shelf=currently-reading&sort=date_read`,
+    { headers: { 'User-Agent': 'anthonymorris.dev' } }
   )
 
   const parsedReadingShelf = await parseStringPromise(await readingShelf.text())
@@ -23,9 +20,10 @@ const currentlyReadingApi = async (
     goodreadsUrl: review?.book[0]?.link[0],
   }))
 
-  res.statusCode = 200
-  res.setHeader('Content-Type', 'application/json')
-  res.end(JSON.stringify({ currentlyReading }))
+  return Response.json(
+    { currentlyReading },
+    { headers: { 'Cache-Control': 'public, max-age=3600' } }
+  )
 }
 
 export default currentlyReadingApi

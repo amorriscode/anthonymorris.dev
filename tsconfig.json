@@ -20,7 +20,8 @@
     "incremental": true
   },
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "worker"
   ],
   "include": [
     "next-env.d.ts",

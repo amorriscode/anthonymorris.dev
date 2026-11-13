@@ -1,18 +1,38 @@
 import { NextSeo } from 'next-seo'
-import { GetServerSideProps } from 'next'
+import { GetStaticProps } from 'next'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { getPlaiceholder } from 'plaiceholder'
 import Link from 'next/link'
 
 import NavLink from '../components/navLink'
 
+const greetings = [
+  'brb, building a thing',
+  'to infinity and beyond',
+  'ad astra',
+  'Computers are useless. They can only give you answers.',
+  'bonjour',
+  'guten tag',
+  'nǐ hǎo',
+  '01101000 01100101 01101100 01101100 01101111',
+  'hello world',
+  '/dev/null',
+  'I would tell you a UDP joke, but you might not get it.',
+  "Anthony'); DROP TABLE users;--",
+]
+
 function Home({
-  greeting,
   profileImageBlurDataURL,
 }: {
-  greeting: string
   profileImageBlurDataURL: string
 }) {
+  const [greeting, setGreeting] = useState('hello world')
+
+  useEffect(() => {
+    setGreeting(greetings[Math.floor(Math.random() * greetings.length)])
+  }, [])
+
   return (
     <div className="py-32 px-6 md:px-0">
       <NextSeo
@@ -125,30 +145,11 @@ function Home({
   )
 }
 
-export const getServerSideProps: GetServerSideProps = async () => {
-  const greetings = [
-    'brb, building a thing',
-    'to infinity and beyond',
-    'ad astra',
-    'Computers are useless. They can only give you answers.',
-    'bonjour',
-    'guten tag',
-    'nǐ hǎo',
-    '01101000 01100101 01101100 01101100 01101111',
-    'hello world',
-    '/dev/null',
-    'I would tell you a UDP joke, but you might not get it.',
-    "Anthony'); DROP TABLE users;--",
-  ]
-
-  const { base64 } = await getPlaiceholder(
-    'https://anthonymorris.dev/assets/profile.png',
-    { size: 4 }
-  )
+export const getStaticProps: GetStaticProps = async () => {
+  const { base64 } = await getPlaiceholder('/assets/profile.png', { size: 4 })
 
   return {
     props: {
-      greeting: greetings[Math.floor(Math.random() * greetings.length)],
       profileImageBlurDataURL: base64,
     },
   }
